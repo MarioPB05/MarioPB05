@@ -54,6 +54,14 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(self.run_build(calendar=broken), 0)
         self.assertTrue((self.root / "assets" / "hero-dark.svg").exists())
 
+    def test_fallback_judges_sandy_on_the_day_the_data_was_read(self):
+        partial = DAYS[:-1] + [(DAYS[-1][0], 0)]
+        self.run_build(calendar=lambda user: partial)
+        fresh = (self.root / "README.md").read_text()
+        self.assertEqual(self.run_build(today=TODAY + timedelta(days=1), calendar=broken), 0)
+        self.assertEqual(fresh, (self.root / "README.md").read_text())
+        self.assertIn("sits watching", fresh)
+
     def test_stale_data_draws_but_fails_the_run(self):
         self.run_build(today=TODAY - timedelta(days=4))
         self.assertEqual(self.run_build(calendar=broken), 1)

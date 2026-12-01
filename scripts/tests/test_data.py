@@ -27,6 +27,12 @@ class ParseCalendarTest(unittest.TestCase):
             github_data.parse_calendar("<html><body>Sign in</body></html>")
 
 
+    def test_rejects_tooltips_it_cannot_read(self):
+        html = FIXTURE.read_text(encoding="utf-8").replace(" contributions on ", " contribuciones el ").replace(" contribution on ", " contribución el ")
+        with self.assertRaises(ValueError):
+            github_data.parse_calendar(html)
+
+
 class StatsTest(unittest.TestCase):
     today = date(2026, 12, 1)
 

@@ -47,6 +47,8 @@ def main(argv: list[str], root: Path = ROOT, today: date | None = None, fetch_ca
     offline = "--offline" in argv
     token = os.environ.get("GITHUB_TOKEN")
 
+    # El estado de Sandy y la racha se juzgan en el día en que se leyó el dato: con un dato guardado,
+    # "ayer" respecto a hoy sería un día a medias y saldría siempre dormida.
     days, fetched_at = None, None
     if not offline:
         try:
@@ -70,7 +72,7 @@ def main(argv: list[str], root: Path = ROOT, today: date | None = None, fetch_ca
 
     ctx = {
         "profile": profile, "days": days, "weeks": stats.weekly_totals(days), "total": sum(count for _, count in days),
-        "streaks": stats.streaks(days, today), "repos": repos, "dog_state": stats.dog_state(days, today, profile["sandy"]),
+        "streaks": stats.streaks(days, fetched_at), "repos": repos, "dog_state": stats.dog_state(days, fetched_at, profile["sandy"]),
     }
 
     drawn: dict[str, str] = {}

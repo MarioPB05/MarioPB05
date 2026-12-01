@@ -12,6 +12,7 @@ _CELL = re.compile(r"<td\b[^>]*\bdata-date=\"\d{4}-\d{2}-\d{2}\"[^>]*>")
 _ATTR = re.compile(r"\b(id|data-date)=\"([^\"]*)\"")
 _TIP = re.compile(r"<tool-tip\b[^>]*\bfor=\"([^\"]+)\"[^>]*>([^<]*)</tool-tip>")
 _COUNT = re.compile(r"^\s*([\d,.]+)\s+contribution")
+_NONE = re.compile(r"^\s*No contributions")
 
 
 def _get(url: str, token: str | None = None, headers: dict | None = None) -> str:
@@ -32,7 +33,13 @@ def parse_calendar(html: str) -> list[tuple[date, int]]:
     counts = {}
     for cell_id, text in _TIP.findall(html):
         match = _COUNT.match(text)
-        counts[cell_id] = int(re.sub(r"[,.]", "", match.group(1))) if match else 0
+        if match:
+            counts[cell_id] = int(re.sub(r"[,.]", "", match.group(1)))
+        elif _NONE.match(text):
+            counts[cell_id] = 0
+        else:
+            # Un texto desconocido no es un cero: mejor fallar y tirar del último dato bueno.
+            raise ValueError(f"texto de calendario desconocido: {text.strip()[:40]!r}")
     days = sorted((day, counts[cell_id]) for cell_id, day in dates.items() if cell_id in counts)
     if len(days) < MIN_DAYS:
         raise ValueError(f"calendario ilegible: {len(days)} días")
