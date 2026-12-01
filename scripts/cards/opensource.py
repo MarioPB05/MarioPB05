@@ -20,7 +20,7 @@ def render(ctx: dict, theme_name: str) -> list[tuple[str, str, str, str]]:
     for item in ctx["profile"]["open_source"]["items"]:
         if known.get(item["repo"], {}).get("public") is False:
             continue
-        texts = theme.text(24, 50, item["name"], 26, c["ink"], c["sky"], font="pixel", weight=700)
+        texts = theme.text(24, 52, item["name"], 28, c["ink"], c["sky"], weight=800)
         for offset, line in enumerate(item["lines"]):
             texts += theme.text(24, 96 + offset * 30, line, 24, c["ink"], c["sky"])
         texts += theme.text(24, HEIGHT - 12, item["stack"], 24, c["legend"], c["ground"])
