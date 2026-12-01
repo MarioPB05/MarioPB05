@@ -16,7 +16,7 @@ def context(dog_state="sit"):
         "profile": json.loads((ROOT / "profile.json").read_text()),
         "days": days,
         "weeks": stats.weekly_totals(days),
-        "total": sum(count for _, count in days[-365:]),
+        "total": sum(count for _, count in days),
         "streaks": stats.streaks(days, today),
         "repos": {"public_repos": 18, "stars": 21, "repos": {}},
         "dog_state": dog_state,
@@ -43,10 +43,10 @@ if __name__ == "__main__":
 
 class OtherCardsTest(unittest.TestCase):
     def test_every_card_passes_the_checks_in_both_themes(self):
-        from scripts.cards import github, how, opensource, path, work
+        from scripts.cards import github, opensource, path, work
         ctx = context()
         for theme_name in ("light", "dark"):
-            for module in (work, how, github, path):
+            for module in (work, github, path):
                 svg, alt = module.render(ctx, theme_name)
                 self.assertEqual(checks.check_svg(svg), [], f"{module.__name__}/{theme_name}")
                 self.assertTrue(alt)

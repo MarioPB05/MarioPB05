@@ -32,13 +32,13 @@ def sheet(name: str, theme_name: str, cards: list[tuple[str, str, int]], width: 
 
 def all_cards(ctx: dict, theme_name: str) -> list[tuple[str, str, int]]:
     import re
-    from scripts.cards import github, hero, how, opensource, path, work
+    from scripts.cards import github, hero, opensource, path, work
 
     def height(svg: str) -> int:
         return int(re.search(r'height="(\d+)"', svg).group(1))
 
     cards = []
-    for module in (hero, work, how, github, path):
+    for module in (hero, work, github, path):
         svg = module.render(ctx, theme_name)[0]
         cards.append((module.__name__.split(".")[-1], svg, height(svg)))
     title = opensource.render_title(ctx, theme_name)[0]

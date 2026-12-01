@@ -37,14 +37,6 @@
       }
     ]
   },
-  "how": {
-    "title": "How I work",
-    "items": [
-      "Money paths get a test harness on a real database first",
-      "Docs are written next to the code, in the same change",
-      "AI agents do the typing; every phase gets a review"
-    ]
-  },
   "github": {
     "title": "On GitHub",
     "legend": "Redrawn every night"
