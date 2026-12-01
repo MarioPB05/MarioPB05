@@ -39,3 +39,38 @@ class HeroTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OtherCardsTest(unittest.TestCase):
+    def test_every_card_passes_the_checks_in_both_themes(self):
+        from scripts.cards import github, how, opensource, path, work
+        ctx = context()
+        for theme_name in ("light", "dark"):
+            for module in (work, how, github, path):
+                svg, alt = module.render(ctx, theme_name)
+                self.assertEqual(checks.check_svg(svg), [], f"{module.__name__}/{theme_name}")
+                self.assertTrue(alt)
+            self.assertEqual(checks.check_svg(opensource.render_title(ctx, theme_name)[0]), [])
+            cards = opensource.render(ctx, theme_name)
+            self.assertEqual(len(cards), 3)
+            for slug, svg, alt, url in cards:
+                self.assertEqual(checks.check_svg(svg), [], f"{slug}/{theme_name}")
+                self.assertTrue(url.startswith("https://github.com/"))
+
+    def test_private_repo_is_left_out(self):
+        from scripts.cards import opensource
+        ctx = context()
+        ctx["repos"]["repos"]["David-2357/ranquiz"] = {"stars": 0, "public": False}
+        self.assertEqual([slug for slug, *_ in opensource.render(ctx, "dark")], ["safe-paws-frontend", "colette-shop-frontend"])
+
+    def test_github_card_survives_without_repo_data(self):
+        from scripts.cards import github
+        ctx = context()
+        ctx["repos"] = None
+        svg, alt = github.render(ctx, "light")
+        self.assertEqual(checks.check_svg(svg), [])
+        self.assertNotIn("stars", alt)
+
+    def test_figures_use_thousands_separator(self):
+        from scripts.cards import github
+        self.assertIn("12,0", github.render(context(), "dark")[1])

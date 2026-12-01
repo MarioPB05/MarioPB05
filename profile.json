@@ -2,8 +2,115 @@
   "user": "MarioPB05",
   "name": "Mario Perdiguero",
   "role": "Full stack developer, Sevilla",
-  "stack": ["Angular", "TypeScript", "PHP", "MariaDB"],
+  "stack": [
+    "Angular",
+    "TypeScript",
+    "PHP",
+    "MariaDB"
+  ],
   "legend": "Sandy guards a year of commits",
   "linkedin": "https://linkedin.com/in/mario-perdiguero-barrera/",
-  "sandy": {"happy_streak": 7}
+  "sandy": {
+    "happy_streak": 7
+  },
+  "team_line": "Full stack · part of a small dev team",
+  "work": {
+    "title": "What I work on",
+    "items": [
+      {
+        "name": "Online store",
+        "figure": "50,000+",
+        "label": "paid orders",
+        "extra": "26 schools"
+      },
+      {
+        "name": "School canteen",
+        "figure": "48,000+",
+        "label": "meals booked",
+        "extra": "4 schools"
+      },
+      {
+        "name": "Communication hub",
+        "figure": "26",
+        "label": "schools",
+        "extra": "content and planning"
+      }
+    ]
+  },
+  "how": {
+    "title": "How I work",
+    "items": [
+      "Money paths get a test harness on a real database first",
+      "Docs are written next to the code, in the same change",
+      "AI agents do the typing; every phase gets a review"
+    ]
+  },
+  "github": {
+    "title": "On GitHub",
+    "legend": "Redrawn every night"
+  },
+  "path": {
+    "title": "Path so far",
+    "items": [
+      {
+        "when": "2022",
+        "lines": [
+          "3rd of 250 projects at the national",
+          "Hackathon Digital FP"
+        ]
+      },
+      {
+        "when": "2022-25",
+        "lines": [
+          "Dual training and internships"
+        ]
+      },
+      {
+        "when": "2025",
+        "lines": [
+          "Mobile school app: final project by",
+          "three, now run by a teammate.",
+          "11,800+ accounts, 430k+ push alerts"
+        ]
+      },
+      {
+        "when": "Now",
+        "lines": [
+          "Full stack developer since June 2025"
+        ]
+      }
+    ]
+  },
+  "open_source": {
+    "title": "Open source",
+    "items": [
+      {
+        "repo": "MarioPB05/safe-paws-frontend",
+        "name": "Safe Paws",
+        "lines": [
+          "Dog adoption with",
+          "a live map"
+        ],
+        "stack": "Spring · Angular"
+      },
+      {
+        "repo": "MarioPB05/colette-shop-frontend",
+        "name": "Colette's Shop",
+        "lines": [
+          "Gamified store,",
+          "loot boxes and gems"
+        ],
+        "stack": "Symfony · Angular"
+      },
+      {
+        "repo": "David-2357/ranquiz",
+        "name": "Ranquiz",
+        "lines": [
+          "Make, share and",
+          "vote on lists"
+        ],
+        "stack": "Team project, 2024"
+      }
+    ]
+  }
 }

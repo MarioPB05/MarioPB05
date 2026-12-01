@@ -30,11 +30,30 @@ def sheet(name: str, theme_name: str, cards: list[tuple[str, str, int]], width: 
     return png
 
 
+def all_cards(ctx: dict, theme_name: str) -> list[tuple[str, str, int]]:
+    import re
+    from scripts.cards import github, hero, how, opensource, path, work
+
+    def height(svg: str) -> int:
+        return int(re.search(r'height="(\d+)"', svg).group(1))
+
+    cards = []
+    for module in (hero, work, how, github, path):
+        svg = module.render(ctx, theme_name)[0]
+        cards.append((module.__name__.split(".")[-1], svg, height(svg)))
+    title = opensource.render_title(ctx, theme_name)[0]
+    cards.append(("opensource", title, height(title)))
+    return cards
+
+
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from scripts.cards import hero
+    from scripts.cards import opensource
     from scripts.tests.test_cards import context
 
     for theme_name in ("dark", "light"):
-        cards = [(state, hero.render(context(state), theme_name)[0], hero.HEIGHT) for state in ("sit", "happy", "sleep")]
-        print(sheet("hero-states", theme_name, cards, 846))
+        ctx = context()
+        print(sheet("all", theme_name, all_cards(ctx, theme_name), 846))
+        for slug, svg, _, _ in opensource.render(ctx, theme_name):
+            (OUT / f"os-{slug}-{theme_name}.svg").write_text(svg)
+    print(sheet("all", "dark", all_cards(context(), "dark"), 308))
