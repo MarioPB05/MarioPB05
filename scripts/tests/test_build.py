@@ -39,7 +39,8 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(len(names), 16)
         text = (self.root / "README.md").read_text()
         self.assertIn("prefers-color-scheme: dark", text)
-        self.assertIn("[LinkedIn](https://linkedin.com/in/mario-perdiguero-barrera/)", text)
+        self.assertTrue(text.rstrip().endswith('<a href="https://linkedin.com/in/mario-perdiguero-barrera/">LinkedIn</a></p>'))
+        self.assertNotIn("Pixel art drawn", text)
         self.assertIn('href="https://github.com/David-2357/ranquiz"', text)
         self.assertNotIn("SAFA", text)
 

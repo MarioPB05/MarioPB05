@@ -5,21 +5,23 @@ from scripts import pixel, sandy, theme
 
 HEIGHT = 300
 GROUND = 260
-TEXT_BOX = (0, 20, 700, 175)
+# Zonas ocupadas por el nombre, el rol y el stack: ahí no caen estrellas.
+TEXT_BOXES = ((0, 15, 700, 105), (0, 100, 440, 140), (0, 140, 470, 185))
 ORB = (745, 55)
 DOING = {"sit": "sits watching", "happy": "stands wagging her tail at", "sleep": "sleeps in front of"}
 
 
 def _stars(color: str) -> str:
-    rng = random.Random(3)
+    rng = random.Random(11)
     spots, tries = [], 0
-    while len(spots) < 14 and tries < 2000:
+    while len(spots) < 20 and tries < 4000:
         tries += 1
-        x, y = rng.randrange(2, theme.WIDTH // 5 - 2) * 5, rng.randrange(2, 27) * 5
-        in_text = TEXT_BOX[0] <= x <= TEXT_BOX[2] and TEXT_BOX[1] <= y <= TEXT_BOX[3]
+        x, y = rng.randrange(2, theme.WIDTH // 5 - 2) * 5, rng.randrange(2, 38) * 5
+        in_text = any(x0 - 10 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in TEXT_BOXES)
         near_orb = abs(x - ORB[0]) < 45 and abs(y - ORB[1]) < 45
-        crowded = any(abs(x - sx) < 40 and abs(y - sy) < 30 for sx, sy in spots)
-        if not (in_text or near_orb or crowded):
+        crowded = any(abs(x - sx) < 60 and abs(y - sy) < 35 for sx, sy in spots)
+        aligned = sum(1 for _, sy in spots if sy == y) >= 2
+        if not (in_text or near_orb or crowded or aligned):
             spots.append((x, y))
     out = [f'<rect class="s{i % 3}" x="{x}" y="{y}" width="5" height="5" fill="{color}"/>' for i, (x, y) in enumerate(spots)]
     return "".join(out)
