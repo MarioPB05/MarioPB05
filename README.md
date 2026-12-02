@@ -2,7 +2,7 @@
 
 **Mario Perdiguero** · Full stack developer, Sevilla · [LinkedIn](https://linkedin.com/in/mario-perdiguero-barrera/)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-dark.svg"><img src="assets/work-light.svg" width="846" alt="What I work on. Online store: 50,000+ paid orders, 26 schools. School canteen: 48,000+ meals booked, 4 schools. Communication hub: 26 schools, content and planning. Full stack · part of a small dev team."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-dark.svg"><img src="assets/work-light.svg" width="846" alt="What I work on, built with a small dev team. Online store: Checkout, payments, invoicing, returns. 50,000+ paid orders, 26 schools. School canteen: Bookings, payments, refunds, PDF menus. 48,000+ meals booked, 4 schools. Communication hub: Content calendar, search, demand maps. 9,400+ applications, mapped · 26 schools."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" width="846" alt="On GitHub: 12,042 contributions, 2 day streak, 33 best streak, 18 public repos, 19 stars. Redrawn every night."></picture>
 

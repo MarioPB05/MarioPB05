@@ -13,27 +13,42 @@
   "sandy": {
     "happy_streak": 7
   },
-  "team_line": "Full stack · part of a small dev team",
+  "team_line": "built with a small dev team",
   "work": {
     "title": "What I work on",
     "items": [
       {
         "name": "Online store",
-        "figure": "50,000+",
-        "label": "paid orders",
-        "extra": "26 schools"
+        "built": [
+          "Checkout, payments,",
+          "invoicing, returns"
+        ],
+        "figures": [
+          "50,000+ paid orders",
+          "26 schools"
+        ]
       },
       {
         "name": "School canteen",
-        "figure": "48,000+",
-        "label": "meals booked",
-        "extra": "4 schools"
+        "built": [
+          "Bookings, payments,",
+          "refunds, PDF menus"
+        ],
+        "figures": [
+          "48,000+ meals booked",
+          "4 schools"
+        ]
       },
       {
         "name": "Communication hub",
-        "figure": "26",
-        "label": "schools",
-        "extra": "content and planning"
+        "built": [
+          "Content calendar,",
+          "search, demand maps"
+        ],
+        "figures": [
+          "9,400+ applications",
+          "mapped · 26 schools"
+        ]
       }
     ]
   },
